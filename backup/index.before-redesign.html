@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOÉMIE AOYAMA（ノエミ 青山）| 髪質改善・骨格補正カット専門ヘアサロン</title>
+  <meta name="description" content="青山・表参道エリアで支持される、本質的な髪質改善と骨格補正カットのスペシャリスト集団「NOÉMIE AOYAMA（ノエミ 青山）」公式サイト。">
+  <meta name="theme-color" content="#ffffff">
+  
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif JP, Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="salon.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmgray: '#F6EDF0',
+            charcoal: '#2D2330',
+            charcoalLight: '#382535',
+            gold: '#673A58',
+            goldDark: '#502C44',
+            goldLight: '#E7C9D8',
+            muted: '#665963'
+          },
+          fontFamily: {
+            en: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          letterSpacing: {
+            widestPlus: '0.22em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-padding-top: 5rem; }
+
+    /* 基本スタイルとタイポグラフィ調整 */
+    body {
+      background-color: #F6EDF0;
+      color: #2D2330;
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* スクロールアニメーション用クラス */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* 画像ホバー時の滑らかなズーム */
+    .img-zoom-wrap {
+      overflow: hidden;
+    }
+    .img-zoom-wrap img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-zoom-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6EDF0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #673A58;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -4rem;
+      left: 1rem;
+      z-index: 100;
+      background: #2D2330;
+      color: #fff;
+      padding: .75rem 1rem;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 640px) {
+      #top { min-height: 760px; }
+      #top h1 { font-size: 2.15rem; line-height: 1.35; }
+    }
+
+  :root { --salon-ink:#2d2330; --salon-plum:#673a58; --salon-paper:#fcf8f1; --salon-line:#d9c9ce; }
+  .salon-hero h1 { font-size:clamp(1.5rem,2.55vw,3.1rem); line-height:1.55; letter-spacing:.05em; margin:0 0 1rem; }
+  .salon-intro { max-width:28rem; font-size:.94rem; line-height:2; margin:0 0 1.65rem; }
+  .salon-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+  .salon-actions :is(a,button) { display:inline-flex; align-items:center; justify-content:space-between; gap:1rem; border:1px solid var(--salon-plum); padding:.8rem 1rem; min-height:48px; color:var(--salon-plum); font-size:.85rem; }
+  .salon-actions :is(a,button):hover { box-shadow:inset 0 0 0 1px currentColor; }
+  .salon-actions :is(a,button):focus-visible { outline:2px solid var(--salon-ink); outline-offset:3px; }
+  .salon-hero-photo { margin:0; min-width:0; }
+  .salon-hero-photo img { display:block; width:100%; height:clamp(24rem,48vw,42rem); object-fit:cover; object-position:64% 45%; }
+  main section:not(#top) { scroll-margin-top:6rem; }
+  .salon-section-label { color:var(--salon-plum); font-family:"Cormorant Garamond", Georgia, serif; text-transform:none; font-size:clamp(2.6rem,6vw,6rem); font-weight:400; letter-spacing:-.025em; line-height:.93; }
+  
+  #catalog .catalog-item { border-radius:0; box-shadow:none; border-bottom:1px solid var(--salon-line); }
+  @media (min-width:1024px) { #catalog-grid .catalog-item:nth-child(3n + 2) { margin-top:2rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "NOÉMIE AOYAMA",
+    "alternateName": "ノエミ 青山",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "107-0062",
+      "addressRegion": "東京都",
+      "addressLocality": "港区南青山",
+      "streetAddress": "5-10-14 OAKSビル 3F"
+    },
+    "telephone": "03-5468-8920",
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"20:00"}
+    ]
+  }
+  </script>
+</head>
+<body class="selection:bg-gold selection:text-white">
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
+  <!-- ==================== 1. 固定ヘッダー（ガラスモーフィズム） ==================== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-charcoal/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- ブランドロゴ -->
+      <a href="#top" class="flex flex-col group">
+        <span class="font-en text-2xl sm:text-3xl tracking-widestPlus font-medium text-charcoal leading-none group-hover:text-gold transition-colors">NOÉMIE</span>
+        <span class="font-en text-[10px] tracking-[0.3em] text-muted mt-1">TOKYO AOYAMA</span>
+      </a>
+
+      <!-- PCナビゲーション -->
+      <nav class="hidden lg:flex items-center space-x-8" aria-label="グローバルナビゲーション">
+        <a href="#philosophy" class="font-en text-sm tracking-widest uppercase text-charcoal hover:text-gold transition-colors">Concept</a>
+        <a href="#menu" class="font-en text-sm tracking-widest uppercase text-charcoal hover:text-gold transition-colors">Signature Menu</a>
+        <a href="#catalog" class="font-en text-sm tracking-widest uppercase text-charcoal hover:text-gold transition-colors">Hair Styles</a>
+        <a href="#directors" class="font-en text-sm tracking-widest uppercase text-charcoal hover:text-gold transition-colors">Directors</a>
+        <a href="#salon" class="font-en text-sm tracking-widest uppercase text-charcoal hover:text-gold transition-colors">Salon</a>
+        <button onclick="openBookingModal()" class="bg-charcoal hover:bg-gold text-white font-en text-xs tracking-widestPlus px-6 py-3 rounded-sm transition-all duration-300 shadow-sm cursor-pointer">
+          RESERVE
+        </button>
+      </nav>
+
+      <!-- スマホ用ハンバーガーメニューボタン -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <button onclick="openBookingModal()" class="bg-charcoal text-white font-en text-[11px] tracking-widest px-4 py-2 rounded-sm">
+          RESERVE
+        </button>
+        <button id="mobile-menu-btn" aria-label="メニューを開く" aria-controls="mobile-menu" aria-expanded="false" class="p-2 text-charcoal focus:outline-none">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- スマホ用ドロワーメニュー -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-b border-charcoal/10 px-6 pt-4 pb-8">
+      <nav class="flex flex-col space-y-4">
+        <a href="#philosophy" class="mobile-nav-link font-en text-lg tracking-widest text-charcoal py-2 border-b border-warmgray">PHILOSOPHY <span class="font-sans text-xs text-muted ml-2">こだわり</span></a>
+        <a href="#menu" class="mobile-nav-link font-en text-lg tracking-widest text-charcoal py-2 border-b border-warmgray">SIGNATURE MENU <span class="font-sans text-xs text-muted ml-2">メニュー・料金</span></a>
+        <a href="#catalog" class="mobile-nav-link font-en text-lg tracking-widest text-charcoal py-2 border-b border-warmgray">HAIR CATALOG <span class="font-sans text-xs text-muted ml-2">スタイル一覧</span></a>
+        <a href="#directors" class="mobile-nav-link font-en text-lg tracking-widest text-charcoal py-2 border-b border-warmgray">DIRECTORS <span class="font-sans text-xs text-muted ml-2">スタイリスト</span></a>
+        <a href="#salon" class="mobile-nav-link font-en text-lg tracking-widest text-charcoal py-2 border-b border-warmgray">SALON INFO <span class="font-sans text-xs text-muted ml-2">店舗・アクセス</span></a>
+        <div class="pt-3">
+          <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full bg-charcoal text-white py-3.5 text-sm tracking-widest rounded-sm font-medium">
+            24時間 WEB予約・空き状況確認
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <!-- ==================== 2. ヒーローセクション（ファーストビュー） ==================== -->
+  <section id="top" class="salon-hero">
+    <div class="salon-hero-copy">
+      <p class="salon-hero-heading font-en" lang="en">Concept</p>
+      <h1 class="font-serif">髪が整うと、<br>朝が少し軽くなる。</h1>
+      <p class="salon-intro font-serif">うねりや広がり、顔まわりの扱いづらさ。<br class="hidden sm:inline">まずは、朝の支度で何に困るかをお聞かせください。<br class="hidden sm:inline">髪質改善と骨格補正カットで、手ぐしで整えやすい<br class="hidden sm:inline">シルエットを一緒に考えます。</p>
+      <div class="salon-actions">
+        <a href="#philosophy">サロンのこだわり <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="salon-hero-photo">
+      <img fetchpriority="high" decoding="async" src="assets/images/noemie-concept-closeup.webp" alt="顔まわりに自然な毛流れをつくったダークブラウンのボブ">
+    </figure>
+  </section>
+
+  <!-- ==================== 3. PHILOSOPHY（選ばれる理由） ==================== -->
+  <section id="philosophy" class="py-20 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- セクションタイトル -->
+      <div class="mb-14 md:mb-20 reveal">
+        <p class="salon-section-label mb-2">Concept</p>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-charcoal font-medium tracking-wide">
+          いつもの朝に、<br class="hidden sm:inline">扱いやすい髪を。
+        </h2>
+      </div>
+
+      <!-- 2カラム非対称レイアウト -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- 左カラム：ビジュアル2枚構成（日本人女性モデル＋ラグジュアリー空間） -->
+        <div class="lg:col-span-6 relative reveal">
+          <div class="img-zoom-wrap rounded-sm shadow-xl w-4/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/philosophy-japanese-model.jpg" 
+              alt="艶やかな髪質改善の仕上がりを表現する日本人女性モデル" 
+              class="w-full h-[380px] sm:h-[460px] object-cover object-top"
+            >
+          </div>
+          <!-- 重ねるサブ写真 -->
+          <div class="img-zoom-wrap rounded-sm shadow-2xl w-3/5 ml-auto -mt-24 sm:-mt-32 relative z-10 border-4 border-warmgray">
+            <img 
+              src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x450/D8C9B0/1E1D1C?text=PRIVATE+SPACE'"
+              alt="落ち着いた半個室のセット面とシャンプー空間" 
+              class="w-full h-[200px] sm:h-[250px] object-cover"
+            >
+          </div>
+        </div>
+
+        <!-- 右カラム：ストーリー＆3つのこだわり -->
+        <div class="lg:col-span-6 reveal reveal-delay-1">
+          <p class="text-charcoal/85 text-sm sm:text-base leading-[2] mb-6 font-light">
+            朝になるとうねる、毛先がまとまらない、顔まわりが重たく見える。まずは、どんなときに髪が扱いづらいかをお聞かせください。
+          </p>
+          <p class="text-charcoal/85 text-sm sm:text-base leading-[2] mb-10 font-light">
+            生えぐせや骨格、これまでの施術を確認し、カットとケアを組み合わせてご提案します。仕上げでは、普段使っている道具でできる乾かし方やスタイリングもお伝えします。
+          </p>
+
+          <!-- 3つの強みリスト -->
+          <div class="space-y-6 border-t border-charcoal/10 pt-8">
+            <div class="flex items-start gap-4">
+              <span class="salon-detail-label font-en" aria-hidden="true">Cut</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-medium text-charcoal mb-1">ミリ単位の『骨格補正デザインカット』</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">頭の形・首の長さ・頬骨のラインを診断し、360度どの角度から見ても小顔かつ上品に見えるフォルムを設計します。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="salon-detail-label font-en" aria-hidden="true">Care</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-medium text-charcoal mb-1">髪の状態に合わせたトリートメント</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">カラーや熱による乾燥、手触りの変化を見ながら、髪質と仕上がりの希望に合わせてケアを選びます。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="salon-detail-label font-en" aria-hidden="true">Space</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-medium text-charcoal mb-1">全席半個室＆フルフラットYUMEシャンプー完備</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">他のお客様の視線が気にならない半個室設計。お仕事帰りでも心からリラックスできる静謐なラグジュアリー空間です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SIGNATURE MENU & PRICE ==================== -->
+  <section id="menu" class="py-20 md:py-32">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-14 md:mb-16 reveal">
+        <p class="salon-section-label mb-2">Menu</p>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-charcoal font-medium tracking-wide mb-4">メニューと料金</h2>
+        <p class="text-xs sm:text-sm text-muted">※すべて税込・ディレクター指名料込・シャンプー＆ブロー込の価格です</p>
+      </div>
+
+      <!-- シグネチャーコース -->
+      <div class="border-2 border-gold bg-warmgray/40 rounded-sm p-6 sm:p-10 mb-14 relative shadow-sm reveal">
+        <div class="absolute -top-3.5 left-6 sm:left-10 bg-gold text-white font-en text-xs tracking-widestPlus px-4 py-1 uppercase">
+          Signature Course
+        </div>
+        <h3 class="font-serif text-lg sm:text-xl text-charcoal font-medium mb-6 mt-1">
+          髪の悩みに合わせて選べるコース
+        </h3>
+
+        <div class="divide-y divide-charcoal/10">
+          <!-- コース1 -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                
+                <h4 class="font-medium text-charcoal text-base sm:text-lg">骨格補正カット＋超高濃度水素髪質改善トリートメント</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-muted">うねりや広がりが気になる方へ。カットとトリートメントで、まとまりやすい仕上がりに（所要時間：約120分）</p>
+            </div>
+            <div class="sm:text-right shrink-0 flex sm:block items-baseline justify-between pt-2 sm:pt-0">
+              <span class="font-en text-2xl sm:text-3xl font-medium text-charcoal">¥24,200</span>
+              <button onclick="openBookingModal('骨格補正カット＋超高濃度水素髪質改善トリートメント（¥24,200）')" class="sm:block mt-1 text-xs text-goldDark hover:text-charcoal underline underline-offset-4 cursor-pointer">
+                このコースで予約 →
+              </button>
+            </div>
+          </div>
+
+          <!-- コース2 -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="font-medium text-charcoal text-base sm:text-lg mb-1">骨格補正カット＋透明感ケアカラー＋オージュア最上級5Stepトリートメント</h4>
+              <p class="text-xs sm:text-sm text-muted">ケアカラーと、髪の状態に合わせて選ぶAujuaトリートメント（所要時間：約150分）</p>
+            </div>
+            <div class="sm:text-right shrink-0 flex sm:block items-baseline justify-between pt-2 sm:pt-0">
+              <span class="font-en text-2xl sm:text-3xl font-medium text-charcoal">¥26,400</span>
+              <button onclick="openBookingModal('骨格補正カット＋透明感ケアカラー＋オージュア最上級5Step（¥26,400）')" class="sm:block mt-1 text-xs text-goldDark hover:text-charcoal underline underline-offset-4 cursor-pointer">
+                このコースで予約 →
+              </button>
+            </div>
+          </div>
+
+          <!-- コース3 -->
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="border border-gold text-goldDark text-[10px] px-2 py-0.5 tracking-wider">VIP FULL COURSE</span>
+                <h4 class="font-medium text-charcoal text-base sm:text-lg">プレミアムフルコース（カット＋ケアカラー＋髪質改善＋極上ヘッドスパ60分）</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-muted">頭皮環境から毛先まで徹底的に整える贅沢フルコース。フルフラットYUMEシャンプー台での至福の60分スパ付</p>
+            </div>
+            <div class="sm:text-right shrink-0 flex sm:block items-baseline justify-between pt-2 sm:pt-0">
+              <span class="font-en text-2xl sm:text-3xl font-medium text-charcoal">¥33,000</span>
+              <button onclick="openBookingModal('プレミアムフルコース（¥33,000）')" class="sm:block mt-1 text-xs text-goldDark hover:text-charcoal underline underline-offset-4 cursor-pointer">
+                このコースで予約 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 単体メニューリスト（2カラムグリッド） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 reveal">
+        
+        <!-- CUT -->
+        <div>
+          <h3 class="font-en text-xl tracking-widest text-charcoal border-b border-charcoal pb-2 mb-5 flex items-baseline justify-between">
+            <span>CUT</span>
+            <span class="font-sans text-xs text-muted">骨格補正カット</span>
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex justify-between items-baseline border-b border-warmgray pb-3">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal">骨格補正デザインカット（ディレクター）</p>
+                <p class="text-xs text-muted mt-0.5">似合わせ診断・マイクロバブルシャンプー・ブロー込</p>
+              </div>
+              <span class="font-en text-xl text-charcoal ml-4">¥8,800</span>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-warmgray pb-3">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal">骨格補正デザインカット（代表・アートディレクター）</p>
+                <p class="text-xs text-muted mt-0.5">代表 高橋悠真 担当のパーソナルデザインカット</p>
+              </div>
+              <span class="font-en text-xl text-charcoal ml-4">¥11,000</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COLOR -->
+        <div>
+          <h3 class="font-en text-xl tracking-widest text-charcoal border-b border-charcoal pb-2 mb-5 flex items-baseline justify-between">
+            <span>COLOR</span>
+            <span class="font-sans text-xs text-muted">髪の状態に合わせてケア方法をご提案</span>
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex justify-between items-baseline border-b border-warmgray pb-3">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal">透明感シアーカラー</p>
+                <p class="text-xs text-muted mt-0.5">赤みを抑えた上品な艶カラー（ロング料金なし）</p>
+              </div>
+              <span class="font-en text-xl text-charcoal ml-4">¥12,100</span>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-warmgray pb-3">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal">イルミナ / エノグ ハイ透明感カラー</p>
+                <p class="text-xs text-muted mt-0.5">光を含んだような圧倒的透明感と柔らかな質感へ</p>
+              </div>
+              <span class="font-en text-xl text-charcoal ml-4">¥14,300</span>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-warmgray pb-3">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal">立体感シークレットハイライト＋オンカラー</p>
+                <p class="text-xs text-muted mt-0.5">白髪ぼかしにも対応する極細繊細ハイライト</p>
+              </div>
+              <span class="font-en text-xl text-charcoal ml-4">¥22,000</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- HAIR QUALITY IMPROVEMENT & HEAD SPA（全幅） -->
+        <div class="md:col-span-2 pt-2">
+          <h3 class="font-en text-xl tracking-widest text-charcoal border-b border-charcoal pb-2 mb-5 flex items-baseline justify-between">
+            <span>HAIR QUALITY IMPROVEMENT & HEAD SPA</span>
+            <span class="font-sans text-xs text-muted">髪質改善・ヘッドスパ</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-warmgray/60 p-5 rounded-sm flex flex-col justify-between">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal mb-1">超高濃度水素・髪質改善エステ</p>
+                <p class="text-xs text-muted leading-relaxed mb-4">悪玉活性酸素を無害化し、髪の芯から水分量を高める最新水素トリートメント。</p>
+              </div>
+              <p class="font-en text-2xl text-charcoal text-right">¥16,500</p>
+            </div>
+            <div class="bg-warmgray/60 p-5 rounded-sm flex flex-col justify-between">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal mb-1">縮毛矯正・シルクストレートエステ</p>
+                <p class="text-xs text-muted leading-relaxed mb-4">ピンと不自然にならず、地毛のような柔らかな丸みと極上の艶を叶える酸性ストレート。</p>
+              </div>
+              <p class="font-en text-2xl text-charcoal text-right">¥27,500</p>
+            </div>
+            <div class="bg-warmgray/60 p-5 rounded-sm flex flex-col justify-between">
+              <div>
+                <p class="text-sm sm:text-base font-medium text-charcoal mb-1">頭浸浴＋極上アロマスパ（60分）</p>
+                <p class="text-xs text-muted leading-relaxed mb-4">炭酸泉の掛け流し頭浸浴と、毛髪診断士監修のリンパマッサージで深い眠りへ。</p>
+              </div>
+              <p class="font-en text-2xl text-charcoal text-right">¥11,000</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. HAIR CATALOG（スタイルカタログ） ==================== -->
+  <section id="catalog" class="py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- セクションヘッダー -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+        <div>
+          <p class="salon-section-label mb-2">Hair Styles</p>
+          <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-charcoal font-medium tracking-wide">スタイルカタログ</h2>
+        </div>
+
+        <!-- カテゴリフィルターボタン -->
+        <div class="flex flex-wrap gap-2" id="catalog-filters">
+          <button data-filter="all" class="filter-btn active bg-charcoal text-white font-en text-xs tracking-widest px-5 py-2.5 rounded-sm transition-all cursor-pointer">ALL</button>
+          <button data-filter="medium" class="filter-btn bg-white text-charcoal hover:bg-charcoal hover:text-white font-en text-xs tracking-widest px-5 py-2.5 rounded-sm transition-all cursor-pointer">MEDIUM</button>
+          <button data-filter="bob" class="filter-btn bg-white text-charcoal hover:bg-charcoal hover:text-white font-en text-xs tracking-widest px-5 py-2.5 rounded-sm transition-all cursor-pointer">BOB / SHORT</button>
+          <button data-filter="long" class="filter-btn bg-white text-charcoal hover:bg-charcoal hover:text-white font-en text-xs tracking-widest px-5 py-2.5 rounded-sm transition-all cursor-pointer">LONG</button>
+        </div>
+      </div>
+
+      <!-- スタイルグリッド（6枚：日本人女性を設定したAI生成モデル） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalog-grid">
+        
+        <!-- Style 1 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal" data-category="medium">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-medium-greige.jpg" 
+              alt="透明感グレージュ・大人くびれミディアム" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">MEDIUM</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">透明感グレージュ・大人くびれミディアム</h3>
+            <p class="text-xs text-muted mb-3">骨格補正カット＋イルミナカラー＋高濃度水素ケア</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">森本 玲奈</strong></span>
+              <button onclick="openBookingModal('骨格補正カット＋透明感ケアカラー＋オージュア最上級5Step（¥26,400）', '森本 玲奈')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Style 2 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal reveal-delay-1" data-category="bob">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-short-bob.jpg" 
+              alt="360度美シルエット・丸みショートボブ" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">BOB / SHORT</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">360度美シルエット・丸みショートボブ</h3>
+            <p class="text-xs text-muted mb-3">代表・骨格補正デザインカット＋シアーカラー</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">高橋 悠真</strong></span>
+              <button onclick="openBookingModal('骨格補正カット＋超高濃度水素髪質改善トリートメント（¥24,200）', '高橋 悠真')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Style 3 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal reveal-delay-2" data-category="long">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-long-silk.jpg" 
+              alt="超高濃度水素・シルク艶髪レイヤーロング" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">LONG</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">超高濃度水素・シルク艶髪レイヤーロング</h3>
+            <p class="text-xs text-muted mb-3">骨格補正カット＋超高濃度水素髪質改善トリートメント</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">藤井 健太</strong></span>
+              <button onclick="openBookingModal('骨格補正カット＋超高濃度水素髪質改善トリートメント（¥24,200）', '藤井 健太')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Style 4 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal" data-category="bob">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-tassel-bob.jpg" 
+              alt="洗練タッセルボブ・ダークラベンダー" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">BOB / SHORT</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">洗練タッセルボブ・ダークラベンダー</h3>
+            <p class="text-xs text-muted mb-3">縮毛矯正・シルクストレートエステ＋デザインカット</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">高橋 悠真</strong></span>
+              <button onclick="openBookingModal('プレミアムフルコース（¥33,000）', '高橋 悠真')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Style 5 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal reveal-delay-1" data-category="medium">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-medium-chocolate.jpg" 
+              alt="顔まわりレイヤー・ショコラベージュミディ" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">MEDIUM</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">顔まわりレイヤー・ショコラベージュミディ</h3>
+            <p class="text-xs text-muted mb-3">骨格補正カット＋シークレットハイライト＋Aujua</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">森本 玲奈</strong></span>
+              <button onclick="openBookingModal('骨格補正カット＋透明感ケアカラー＋オージュア最上級5Step（¥26,400）', '森本 玲奈')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Style 6 -->
+        <article class="catalog-item bg-white rounded-sm overflow-hidden shadow-sm group reveal reveal-delay-2" data-category="long">
+          <div class="img-zoom-wrap aspect-[3/4] relative bg-charcoal/5">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/catalog-long-olive.jpg" 
+              alt="潤いオリーブアッシュ・大人エレガントロング" 
+              class="w-full h-full object-cover object-top"
+            >
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal font-en text-[10px] tracking-widest px-3 py-1">LONG</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-base font-medium text-charcoal mb-1">潤いオリーブアッシュ・大人エレガントロング</h3>
+            <p class="text-xs text-muted mb-3">プレミアムフルコース（髪質改善＋頭浸浴スパ付）</p>
+            <div class="flex items-center justify-between pt-3 border-t border-warmgray text-xs">
+              <span class="text-muted">Stylist: <strong class="font-normal text-charcoal">藤井 健太</strong></span>
+              <button onclick="openBookingModal('プレミアムフルコース（¥33,000）', '藤井 健太')" class="text-goldDark hover:text-charcoal font-medium cursor-pointer">予約する →</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DIRECTORS（スタイリスト） ==================== -->
+  <section id="directors" class="py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-14 md:mb-20 reveal">
+        <p class="salon-section-label mb-2">Directors</p>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-charcoal font-medium tracking-wide mb-4">スタイリスト</h2>
+        <p class="text-xs sm:text-sm text-muted max-w-xl mx-auto">豊富な経験と専門資格を持つディレクター陣が、カウンセリングから仕上げまで責任を持って担当いたします。</p>
+      </div>
+
+      <!-- 3名グリッド（日本人を設定したAI生成スタイリストポートレート） -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <!-- Director 1 -->
+        <div class="flex flex-col reveal">
+          <div class="img-zoom-wrap aspect-[4/5] rounded-sm mb-6 bg-warmgray relative">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/director-yuma.jpg" 
+              alt="代表 / アートディレクター 高橋 悠真" 
+              class="w-full h-full object-cover object-top grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+            >
+          </div>
+          <p class="text-xs text-goldDark tracking-wider mb-1">代表 / アートディレクター</p>
+          <div class="flex items-baseline gap-3 mb-3">
+            <h3 class="font-serif text-xl font-medium text-charcoal">高橋 悠真</h3>
+            <span class="font-en text-sm text-muted tracking-wider">Yuma Takahashi</span>
+          </div>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-6 flex-grow">
+            都内有名店を経てNOÉMIEを設立。業界誌・ヘアショー出演多数。ミリ単位で計算された「骨格補正カット」と「大人の髪質改善」の第一人者。経営者・モデルからの指名も多数。
+          </p>
+          <button onclick="openBookingModal(null, '高橋 悠真')" class="w-full border border-charcoal hover:bg-charcoal hover:text-white text-charcoal py-3 text-xs tracking-widest transition-colors rounded-sm cursor-pointer">
+            高橋 悠真 を指名して予約する
+          </button>
+        </div>
+
+        <!-- Director 2 -->
+        <div class="flex flex-col reveal reveal-delay-1">
+          <div class="img-zoom-wrap aspect-[4/5] rounded-sm mb-6 bg-warmgray relative">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/director-rena.jpg" 
+              alt="トップディレクター 森本 玲奈" 
+              class="w-full h-full object-cover object-top grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+            >
+          </div>
+          <p class="text-xs text-goldDark tracking-wider mb-1">トップディレクター</p>
+          <div class="flex items-baseline gap-3 mb-3">
+            <h3 class="font-serif text-xl font-medium text-charcoal">森本 玲奈</h3>
+            <span class="font-en text-sm text-muted tracking-wider">Rena Morimoto</span>
+          </div>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-6 flex-grow">
+            朝のセットを手短に済ませたい方に、扱いやすいスタイルを提案。肌トーンを明るく見せる「透明感シアーカラー」と、結んでもおろしても上品に決まる「顔まわり似合わせレイヤー」が得意。
+          </p>
+          <button onclick="openBookingModal(null, '森本 玲奈')" class="w-full border border-charcoal hover:bg-charcoal hover:text-white text-charcoal py-3 text-xs tracking-widest transition-colors rounded-sm cursor-pointer">
+            森本 玲奈 を指名して予約する
+          </button>
+        </div>
+
+        <!-- Director 3 -->
+        <div class="flex flex-col reveal reveal-delay-2">
+          <div class="img-zoom-wrap aspect-[4/5] rounded-sm mb-6 bg-warmgray relative">
+            <img loading="lazy" decoding="async" 
+              src="assets/images/director-kenta.jpg" 
+              alt="ディレクター / スパニスト 藤井 健太" 
+              class="w-full h-full object-cover object-top grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+            >
+          </div>
+          <p class="text-xs text-goldDark tracking-wider mb-1">ディレクター / 毛髪診断士・スパニスト</p>
+          <div class="flex items-baseline gap-3 mb-3">
+            <h3 class="font-serif text-xl font-medium text-charcoal">藤井 健太</h3>
+            <span class="font-en text-sm text-muted tracking-wider">Kenta Fujii</span>
+          </div>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mb-6 flex-grow">
+            毛髪診断士資格保有。エイジングによるうねり・パサつき・頭皮環境の悩みを科学的な視点から解決。超高濃度水素ケアと頭浸浴ヘッドスパで圧倒的なリピート率を誇る。
+          </p>
+          <button onclick="openBookingModal(null, '藤井 健太')" class="w-full border border-charcoal hover:bg-charcoal hover:text-white text-charcoal py-3 text-xs tracking-widest transition-colors rounded-sm cursor-pointer">
+            藤井 健太 を指名して予約する
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SALON INFO & ACCESS ==================== -->
+  <section id="salon" class="py-20 md:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 reveal">
+        <p class="salon-section-label mb-2">Access</p>
+        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-charcoal font-medium tracking-wide">店舗情報・アクセス</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch bg-white p-6 sm:p-10 md:p-12 rounded-sm shadow-sm reveal">
+        <!-- 左：店舗詳細データ -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-6 pb-6 border-b border-warmgray">
+              <p class="font-en text-2xl tracking-widestPlus text-charcoal font-medium">NOÉMIE AOYAMA</p>
+              <p class="text-xs text-muted mt-1">ノエミ 青山</p>
+            </div>
+
+            <dl class="space-y-4 text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="text-muted font-medium">所在地</dt>
+                <dd class="sm:col-span-2 text-charcoal leading-relaxed">
+                  〒107-0062<br>
+                  東京都港区南青山5-10-14 OAKSビル 3F<br>
+                  <span class="text-xs text-goldDark font-medium">東京メトロ「表参道駅」B1出口より徒歩3分</span>
+                </dd>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 pt-2 border-t border-warmgray/60">
+                <dt class="text-muted font-medium">電話番号</dt>
+                <dd class="sm:col-span-2 font-en text-lg tracking-wider text-charcoal">
+                  <a href="tel:0354688920" class="hover:text-gold transition-colors">03-5468-8920</a>
+                </dd>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 pt-2 border-t border-warmgray/60">
+                <dt class="text-muted font-medium">営業時間</dt>
+                <dd class="sm:col-span-2 text-charcoal leading-relaxed">
+                  平日 11:00〜21:00（カット最終受付 20:00）<br>
+                  土日祝 10:00〜20:00（カット最終受付 19:00）
+                </dd>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 pt-2 border-t border-warmgray/60">
+                <dt class="text-muted font-medium">定休日</dt>
+                <dd class="sm:col-span-2 text-charcoal">毎週月曜日（※祝日の場合は営業・翌火曜振替）</dd>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 pt-2 border-t border-warmgray/60">
+                <dt class="text-muted font-medium">設備・環境</dt>
+                <dd class="sm:col-span-2 text-charcoal leading-relaxed">
+                  全8席（半個室セット面完備 / フルフラットYUMEシャンプー台4台 / 専用パウダールーム完備 / Wi-Fi・充電器完備）
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-warmgray flex flex-wrap gap-3">
+            <a href="https://maps.google.com/?q=東京都港区南青山5-10-14" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs tracking-widest border border-charcoal px-5 py-3 hover:bg-charcoal hover:text-white transition-colors rounded-sm">
+              <span>Google Maps で開く</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右：サロン内観写真＆スタイリッシュなアクセスマップ -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="img-zoom-wrap rounded-sm h-56 sm:h-64">
+            <img 
+              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80" 
+              onerror="this.src='https://placehold.co/800x500/E5E0D8/1E1D1C?text=AOYAMA+SALON+LOUNGE'"
+              alt="NOÉMIE AOYAMA レセプション・ラウンジ" 
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <!-- カスタムデザイン・アクセスマップ（SVG） -->
+          <div class="bg-warmgray rounded-sm p-5 flex-grow flex flex-col justify-center relative overflow-hidden border border-charcoal/10">
+            <p class="font-en text-xs tracking-widest text-muted uppercase mb-2">Access Map — Omotesando Sta. B1 Exit (3 min walk)</p>
+            <svg viewBox="0 0 500 210" class="w-full h-auto" role="img" aria-label="表参道駅B1出口からNOÉMIE AOYAMAまでのアクセスマップ">
+              <!-- 背景 -->
+              <rect width="500" height="210" fill="#F6EDF0"/>
+              <!-- 青山通り -->
+              <line x1="0" y1="65" x2="500" y2="65" stroke="#FFFFFF" stroke-width="22"/>
+              <text x="25" y="69" font-size="10" fill="#665963" font-family="Noto Sans JP, sans-serif">青山通り（国道246号）</text>
+              <!-- 骨董通り -->
+              <line x1="290" y1="65" x2="290" y2="210" stroke="#FFFFFF" stroke-width="16"/>
+              <text x="298" y="185" font-size="10" fill="#665963" font-family="Noto Sans JP, sans-serif" transform="rotate(90 298,185)">骨董通り</text>
+              <!-- 表参道駅 B1出口 -->
+              <rect x="135" y="48" width="90" height="34" rx="3" fill="#2D2330"/>
+              <text x="180" y="69" font-size="11" fill="#FFFFFF" text-anchor="middle" font-family="Noto Sans JP, sans-serif">表参道駅 B1出口</text>
+              <!-- 徒歩ルート破線 -->
+              <path d="M 225 65 L 290 65 L 290 135 L 355 135" fill="none" stroke="#673A58" stroke-width="3" stroke-dasharray="5,4"/>
+              <!-- NOÉMIE AOYAMA ピン -->
+              <rect x="355" y="112" width="125" height="46" rx="4" fill="#673A58"/>
+              <text x="417" y="133" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle" font-family="Cormorant Garamond, serif" letter-spacing="1.5">NOÉMIE AOYAMA</text>
+              <text x="417" y="148" font-size="9" fill="#FFFFFF" text-anchor="middle" font-family="Noto Sans JP, sans-serif">OAKSビル 3F（徒歩3分）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. RESERVATION & フッター ==================== -->
+  <section class="salon-reserve py-20 md:py-28 text-charcoal relative overflow-hidden">
+    <img class="salon-reserve-photo" loading="lazy" src="assets/images/catalog-long-silk.jpg" alt="艶を活かしたロングヘアのスタイル">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center relative z-10 reveal">
+      <p class="salon-section-label mb-3">Reservation</p>
+      <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-medium tracking-wide mb-6">
+        ご予約・お問い合わせ
+      </h2>
+
+      <p class="text-muted text-xs sm:text-sm leading-relaxed mb-10 max-w-xl mx-auto">
+        当サロンはお客様お一人おひとりのお時間を大切にするため、完全予約制となっております。<br>
+        このサイトは制作サンプルです。予約画面でメニュー選択から日時指定までの流れをお試しいただけます。
+      </p>
+
+      <!-- 2つの予約導線ボタン -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-2xl mx-auto">
+        <button onclick="openBookingModal()" class="flex-1 bg-gold hover:bg-goldDark text-white py-4 px-6 rounded-sm text-sm tracking-widest font-medium transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <span>予約画面を試す</span>
+        </button>
+        <button onclick="showToast('公式LINEコンシェルジュ画面を開きました（デモ機能）')" class="flex-1 bg-[#06C755]/90 hover:bg-[#06C755] text-white py-4 px-6 rounded-sm text-sm tracking-widest font-medium transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 4.19 3.71 7.7 8.73 8.38.34.07.8.22.92.51.1.26.07.67.03.93l-.15.9c-.05.27-.21 1.05.92.57 1.13-.48 6.1-3.59 8.32-6.15C22.39 13.86 22 12.23 22 10.5 22 5.82 17.52 2 12 2z"/></svg>
+          <span>LINEコンシェルジュ相談・予約</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="text-muted py-12 border-t border-charcoal/10 pb-24 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- ロゴ -->
+      <div class="text-center md:text-left">
+        <p class="font-en text-2xl tracking-widestPlus text-charcoal">NOÉMIE</p>
+        <p class="font-en text-[10px] tracking-[0.3em] text-muted mt-0.5">TOKYO AOYAMA</p>
+      </div>
+
+      <!-- リンク群（繁盛店らしさを演出するRECRUITリンク含む） -->
+      <div class="flex flex-wrap justify-center gap-6 text-xs tracking-wider">
+        <a href="#philosophy" class="hover:text-gold transition-colors">Concept</a>
+        <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+        <a href="#catalog" class="hover:text-gold transition-colors">Catalog</a>
+        <a href="#directors" class="hover:text-gold transition-colors">Directors</a>
+        <a href="#salon" class="hover:text-gold transition-colors">Access</a>
+        <button onclick="showToast('中途スタイリスト採用募集要項ページ（デモ表示）')" class="text-goldDark hover:text-charcoal transition-colors underline underline-offset-4 cursor-pointer">
+          RECRUIT（中途スタイリスト採用情報）
+        </button>
+      </div>
+
+      <!-- コピーライト -->
+      <p class="font-en text-xs tracking-wider text-muted">
+        &copy; NOÉMIE TOKYO All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- スマホ下部固定予約バー -->
+  <div class="fixed bottom-0 left-0 right-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-charcoal/10 px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <a href="tel:0354688920" class="flex-1 border border-charcoal text-charcoal py-2.5 rounded-sm text-xs tracking-widest text-center font-medium">
+      TEL予約
+    </a>
+    <button onclick="openBookingModal()" class="flex-[2] bg-gold text-white py-2.5 rounded-sm text-xs tracking-widest font-medium shadow">
+      24時間 WEB予約・空き確認
+    </button>
+  </div>
+
+  <!-- ==================== インタラクティブ WEB予約シミュレーションモーダル ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="bg-white w-full max-w-xl rounded-sm shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- モーダルヘッダー -->
+      <div class="bg-charcoal text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="font-en text-xs tracking-widestPlus text-gold uppercase">Online Reservation</p>
+          <h3 id="booking-title" class="font-serif text-lg">NOÉMIE AOYAMA WEB予約</h3>
+        </div>
+        <button onclick="closeBookingModal()" aria-label="閉じる" class="text-white/70 hover:text-white p-1 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- モーダルフォーム本体 -->
+      <form id="booking-form" class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- ご来店区分 -->
+        <div>
+          <label class="block text-xs font-medium text-charcoal mb-2">ご来店区分</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="border border-charcoal/20 rounded-sm p-3 flex items-center gap-2 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-warmgray/50">
+              <input type="radio" name="visitType" value="初めてのご来店" checked class="accent-gold">
+              <span class="text-xs font-medium">初めてのご来店</span>
+            </label>
+            <label class="border border-charcoal/20 rounded-sm p-3 flex items-center gap-2 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-warmgray/50">
+              <input type="radio" name="visitType" value="2回目以降のご来店" class="accent-gold">
+              <span class="text-xs font-medium">2回目以降のご来店</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- メニュー選択 -->
+        <div>
+          <label for="booking-menu" class="block text-xs font-medium text-charcoal mb-1.5">ご希望メニュー</label>
+          <select id="booking-menu" class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2.5 bg-white text-charcoal focus:outline-none focus:border-gold">
+            <option value="骨格補正カット＋超高濃度水素髪質改善トリートメント（¥24,200）">骨格補正カット＋超高濃度水素髪質改善（¥24,200）</option>
+            <option value="骨格補正カット＋透明感ケアカラー＋オージュア最上級5Step（¥26,400）">骨格補正カット＋ケアカラー＋オージュア最上級5Step（¥26,400）</option>
+            <option value="プレミアムフルコース（¥33,000）">プレミアムフルコース（カット＋カラー＋髪質改善＋スパ60分）（¥33,000）</option>
+            <option value="骨格補正デザインカット（¥8,800〜）">骨格補正デザインカット（¥8,800〜）</option>
+            <option value="超高濃度水素・髪質改善エステ（¥16,500）">超高濃度水素・髪質改善エステ（¥16,500）</option>
+          </select>
+        </div>
+
+        <!-- 担当ディレクター選択 -->
+        <div>
+          <label for="booking-stylist" class="block text-xs font-medium text-charcoal mb-1.5">担当ディレクター指名</label>
+          <select id="booking-stylist" class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2.5 bg-white text-charcoal focus:outline-none focus:border-gold">
+            <option value="指名なし（最短のご案内）">指名なし（最短のご案内）</option>
+            <option value="高橋 悠真">代表 / アートディレクター：高橋 悠真</option>
+            <option value="森本 玲奈">トップディレクター：森本 玲奈</option>
+            <option value="藤井 健太">ディレクター / スパニスト：藤井 健太</option>
+          </select>
+        </div>
+
+        <!-- 日時選択 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-date" class="block text-xs font-medium text-charcoal mb-1.5">ご希望日</label>
+            <input type="date" id="booking-date" required class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2 bg-white text-charcoal focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label for="booking-time" class="block text-xs font-medium text-charcoal mb-1.5">ご希望時間</label>
+            <select id="booking-time" class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2.5 bg-white text-charcoal focus:outline-none focus:border-gold">
+              <option value="11:00">11:00 〜（◎ 空きあり）</option>
+              <option value="13:30">13:30 〜（△ 残り1席）</option>
+              <option value="16:00">16:00 〜（◎ 空きあり）</option>
+              <option value="18:30">18:30 〜（△ 残り1席）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- お名前・連絡先 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-name" class="block text-xs font-medium text-charcoal mb-1.5">お名前（フルネーム）</label>
+            <input type="text" id="booking-name" name="name" autocomplete="name" placeholder="例：青山 美咲" required maxlength="50" class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2 bg-white text-charcoal focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label for="booking-tel" class="block text-xs font-medium text-charcoal mb-1.5">お電話番号</label>
+            <input type="tel" id="booking-tel" name="tel" autocomplete="tel" placeholder="例：090-1234-5678" required maxlength="20" class="w-full border border-charcoal/20 rounded-sm px-3.5 py-2 bg-white text-charcoal focus:outline-none focus:border-gold">
+          </div>
+        </div>
+
+        <!-- 送信ボタン -->
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-gold hover:bg-goldDark text-white py-3.5 rounded-sm text-sm tracking-widest font-medium transition-colors shadow cursor-pointer">
+            この内容で仮予約を確定する（デモ体験）
+          </button>
+          <p class="text-[11px] text-muted text-center mt-2">※こちらはデモサイト用の予約シミュレーション画面です。</p>
+        </div>
+      </form>
+
+      <!-- 予約完了メッセージ画面（送信後に切り替え） -->
+      <div id="booking-complete" class="hidden p-8 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-gold/20 text-gold flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h4 class="font-serif text-xl text-charcoal font-medium">仮予約を受け付けました</h4>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed" id="booking-summary-text"></p>
+        <div class="pt-4">
+          <button onclick="closeBookingModal()" class="bg-charcoal text-white px-8 py-3 rounded-sm text-xs tracking-widest cursor-pointer">
+            サイトへ戻る
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カスタムトースト通知（alertの代替） -->
+  <div id="toast" class="fixed top-24 right-5 z-50 bg-charcoal text-white text-xs tracking-wider px-5 py-3.5 rounded-sm shadow-xl border-l-4 border-gold transform translate-x-[150%] transition-transform duration-300">
+    通知メッセージ
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // 1. スクロールに応じたフェードインアニメーション（Intersection Observer）
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(el => observer.observe(el));
+
+      // 予約フォームのデフォルト日付を明日に設定
+      const dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const localDate = [
+          tomorrow.getFullYear(),
+          String(tomorrow.getMonth() + 1).padStart(2, '0'),
+          String(tomorrow.getDate()).padStart(2, '0')
+        ].join('-');
+        dateInput.value = localDate;
+        dateInput.min = localDate;
+      }
+    });
+
+    // 2. スマホ用ハンバーガーメニュー開閉制御
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenuBtn.setAttribute('aria-label', expanded ? 'メニューを開く' : 'メニューを閉じる');
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // モバイルメニュー内リンククリック時に自動で閉じる
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 3. ヘアスタイルカタログのカテゴリフィルタリング
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogItems = document.querySelectorAll('.catalog-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // ボタンのアクティブ状態切り替え
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white');
+          b.classList.add('bg-white', 'text-charcoal');
+        });
+        btn.classList.remove('bg-white', 'text-charcoal');
+        btn.classList.add('bg-charcoal', 'text-white');
+
+        const filter = btn.getAttribute('data-filter');
+
+        catalogItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'block';
+            setTimeout(() => { item.style.opacity = '1'; }, 20);
+          } else {
+            item.style.opacity = '0';
+            setTimeout(() => { item.style.display = 'none'; }, 250);
+          }
+        });
+      });
+    });
+
+    // 4. WEB予約シミュレーションモーダル制御
+    const modal = document.getElementById('booking-modal');
+    const bookingForm = document.getElementById('booking-form');
+    const bookingComplete = document.getElementById('booking-complete');
+    const menuSelect = document.getElementById('booking-menu');
+    const stylistSelect = document.getElementById('booking-stylist');
+
+    function openBookingModal(preselectedMenu = null, preselectedStylist = null) {
+      // 表示状態をリセット
+      bookingForm.classList.remove('hidden');
+      bookingComplete.classList.add('hidden');
+
+      if (preselectedMenu) {
+        for (let i = 0; i < menuSelect.options.length; i++) {
+          if (menuSelect.options[i].value === preselectedMenu) {
+            menuSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      if (preselectedStylist) {
+        for (let i = 0; i < stylistSelect.options.length; i++) {
+          if (stylistSelect.options[i].value === preselectedStylist) {
+            stylistSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.querySelector('#booking-modal button[aria-label="閉じる"]')?.focus(), 50);
+    }
+
+    function closeBookingModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // モーダル背景クリックで閉じる
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeBookingModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeBookingModal();
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      }
+    });
+
+    // 予約フォーム送信時のシミュレーション処理
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const name = document.getElementById('booking-name').value;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const menu = menuSelect.value;
+      const stylist = stylistSelect.value;
+
+      const summary = document.getElementById('booking-summary-text');
+      summary.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      summary.append(strong, ' 様、ご予約ありがとうございます。\n\n');
+      summary.append(document.createTextNode(`日時：${date} ${time}〜\nメニュー：${menu}\n担当：${stylist}\n\n`));
+      const notice = document.createElement('span');
+      notice.className = 'text-xs text-goldDark';
+      notice.textContent = '※こちらはデモ用予約シミュレーションです。';
+      summary.append(notice);
+
+      bookingForm.classList.add('hidden');
+      bookingComplete.classList.remove('hidden');
+    });
+
+    // 5. カスタムトースト通知
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-x-[150%]');
+      setTimeout(() => {
+        toast.classList.add('translate-x-[150%]');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+body #header {
+  background: #fff;
+  border-bottom: 1px solid #d9c9ce;
+}
+
+main #top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  padding: 80px 0 0;
+}
+
+#top .salon-hero-copy {
+  grid-area: 1 / 1;
+  align-self: center;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 7rem) clamp(1.5rem, 4.5vw, 5rem);
+}
+
+#top .salon-hero-heading {
+  margin: 0 0 clamp(1rem, 2vw, 2rem);
+  font-size: clamp(4.5rem, 9vw, 9.5rem);
+  font-weight: 400;
+  line-height: .78;
+  letter-spacing: -.055em;
+  color: #673a58;
+}
+
+#top h1 {
+  font-size: clamp(1.65rem, 3vw, 3.5rem);
+  line-height: 1.45;
+  letter-spacing: .035em;
+}
+
+#top .salon-intro {
+  margin-block: 0 1.75rem;
+  color: #4d3c48;
+  line-height: 2.05;
+}
+
+#top .salon-actions a {
+  min-width: 13.5rem;
+  padding-inline: 1.05rem;
+  border: 0;
+  border-block: 1px solid #a9879c;
+}
+
+#top .salon-hero-photo {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  padding-left: clamp(.4rem, 1vw, 1rem);
+  background: #673a58;
+}
+
+#top .salon-hero-photo img {
+  height: clamp(570px, calc(100svh - 80px), 900px);
+  object-position: 50% 35%;
+}
+
+@media (max-width: 767px) {
+  main #top {
+    grid-template-columns: 1fr;
+  }
+
+  #top .salon-hero-photo {
+    grid-area: 1 / 1;
+    padding-left: 0;
+    padding-bottom: .4rem;
+  }
+
+  #top .salon-hero-photo img {
+    height: clamp(290px, 65vw, 440px);
+    object-position: center 32%;
+  }
+
+  #top .salon-hero-copy {
+    grid-area: 2 / 1;
+    padding: 2.2rem 1.5rem 3rem;
+  }
+
+  #top .salon-hero-heading {
+    font-size: clamp(4.15rem, 14vw, 6rem);
+  }
+}
+
+.salon-detail-label {
+  flex: 0 0 3.4rem;
+  color: #673a58;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+#philosophy .img-zoom-wrap {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#catalog #catalog-grid {
+  column-gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+
+#catalog .catalog-item {
+  background: transparent;
+}
+
+main .salon-reserve {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0;
+}
+
+main .salon-reserve > div {
+  padding: clamp(2rem, 5vw, 6rem);
+  text-align: left;
+}
+
+.salon-reserve-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  max-height: 740px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (max-width: 767px) {
+  main .salon-reserve { grid-template-columns: 1fr; }
+
+  .salon-reserve-photo {
+    min-height: 0;
+    height: 300px;
+  }
+}
+
+
+body {
+  background: #fff;
+}
+
+
+main #top {
+  background:
+    radial-gradient(ellipse at 19% 72%, #e7d4e3, transparent 47%),
+    linear-gradient(145deg, #fff 10%, #f5edf4 78%);
+}
+
+main #philosophy {
+  background: linear-gradient(116deg, #fff 9%, #f6eff5 51%, #e6d5e4);
+}
+
+main #menu {
+  background:
+    radial-gradient(ellipse at 82% 8%, #dbd8da, transparent 58%),
+    linear-gradient(155deg, #fff 24%, #efedef 65%, #fff 100%);
+}
+
+main #catalog {
+  background:
+    radial-gradient(ellipse 70% 54% at 0% 30%, #edbfd5, transparent 88%),
+    radial-gradient(ellipse 65% 53% at 87% 53%, #dfc9eb, transparent 91%),
+    linear-gradient(160deg, #f8e6ef, #f1e3f4 58%, #fff 100%);
+}
+
+main #directors {
+  background: linear-gradient(to bottom, #fff 6%, #f5eff6 66%, #faf7fa);
+}
+
+main #salon {
+  background: linear-gradient(145deg, #fff 34%, #f3eef1);
+}
+
+main .salon-reserve {
+  background:
+    radial-gradient(ellipse at 26% 12%, #fff8fa, transparent 65%),
+    linear-gradient(125deg, #e7cad5, #d7b7c9 64%, #ecdde6);
+}
+
+body > footer {
+  background: #faf6f9;
+}
+
+@media (max-width: 767px) {
+  main #top {
+    background: linear-gradient(155deg, #fff 36%, #f0e2ed);
+  }
+}
